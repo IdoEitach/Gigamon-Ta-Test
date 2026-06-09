@@ -1,0 +1,13 @@
+---
+- name: Clean Gigamon Automation
+  hosts: localhost
+  gather_facts: no
+  vars_files:
+    - secrets.yml  
+
+  tasks:
+    - name: Check Port Status
+      ansible.builtin.include_tasks: run_gigamon.yml
+      vars:
+        cmd: "show port params port-list 1/1/x1"
+

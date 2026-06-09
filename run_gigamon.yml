@@ -1,0 +1,16 @@
+# run_gigamon.yml
+- name: "Gigamon CLI -> {{ cmd }}"
+  ansible.builtin.shell: |
+    (
+      sleep 7
+      echo "en"
+      sleep 1
+      echo "{{ cmd }}"
+      sleep 1
+      echo "exit"
+    ) | sshpass -p '{{ gigamon_password }}' ssh -T -o StrictHostKeyChecking=no {{ gigamon_user }}@{{ gigamon_ip }}
+  register: raw_output
+
+- name: "Result for: {{ cmd }}"
+  ansible.builtin.debug:
+    var: raw_output.stdout_lines
